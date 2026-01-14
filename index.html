@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curso Definitivo de Lógica de Programação — Do Zero ao Profissional</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-dark: #020617;
+      --text: #e5e7eb;
+      --accent: #38bdf8;
+      --accent-light: #7dd3fc;
+      --card-bg: #1e293b;
+      --success: #10b981;
+      --error: #ef4444;
+      --info: #f59e0b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 80px;
+    }
+
+    header {
+      background: var(--bg-dark);
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .welcome {
+      background: rgba(56, 189, 248, 0.1);
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    nav {
+      background: var(--bg-dark);
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    nav a {
+      color: var(--text);
+      margin-right: 20px;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover, nav a.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+    }
+
+    section {
+      padding: 40px 20px;
+      border-bottom: 1px solid var(--card-bg);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      color: var(--accent);
+      margin: 25px 0 20px;
+      font-size: 1.8rem;
+    }
+
+    h3 {
+      color: var(--accent-light);
+      margin: 20px 0 12px;
+      font-size: 1.4rem;
+    }
+
+    p {
+      margin-bottom: 15px;
+    }
+
+    ul, ol {
+      margin-left: 30px;
+      margin-bottom: 15px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    pre {
+      background: var(--bg-dark);
+      padding: 20px;
+      border-radius: 10px;
+      overflow-x: auto;
+      margin: 20px 0;
+      border-left: 4px solid var(--accent);
+      font-family: 'Courier New', monospace;
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border: 1px solid #334155;
+    }
+
+    .quiz, .ctf, .flashcard {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 25px 0;
+      border-left: 4px solid var(--accent);
+    }
+
+    .quiz input, .ctf input {
+      margin: 8px 0;
+      padding: 8px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: white;
+      border-radius: 5px;
+    }
+
+    button {
+      background: var(--accent);
+      color: #020617;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: var(--accent-light);
+    }
+
+    .resultado {
+      margin-top: 15px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .success { color: var(--success); background: rgba(16, 185, 129, 0.15); }
+    .error { color: var(--error); background: rgba(239, 68, 68, 0.15); }
+    .dica { 
+      background: rgba(245, 158, 11, 0.15); 
+      color: var(--info); 
+      padding: 10px; 
+      border-radius: 6px; 
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    footer {
+      background: var(--bg-dark);
+      padding: 20px;
+      text-align: center;
+      font-size: 14px;
+      margin-top: 40px;
+    }
+
+    .contact {
+      margin-top: 20px;
+      font-size: 0.9rem;
+    }
+
+    .contact a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    @media (max-width: 768px) {
+      header h1 { font-size: 1.8rem; }
+      h2 { font-size: 1.5rem; }
+      h3 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Curso Definitivo de Lógica de Programação</h1>
+  <p>Do ZERO absoluto ao pensamento profissional — sem precisar de ajuda externa</p>
+  <div class="welcome">Bem-vinda, Márcia Lopes 👋</div>
+</header>
+
+<nav id="mainNav">
+  <a href="#mod0">Módulo 0</a>
+  <a href="#mod1">Módulo 1</a>
+  <a href="#mod2">Módulo 2</a>
+  <a href="#mod3">Módulo 3</a>
+  <a href="#mod4">Módulo 4</a>
+  <a href="#mod5">Módulo 5</a>
+  <a href="#mod6">Módulo 6</a>
+  <a href="#mod7">Módulo 7</a>
+  <a href="#mod8">Módulo 8</a>
+  <a href="#mod9">Módulo 9</a>
+  <a href="#mod10">Módulo 10</a>
+</nav>
+
+<!-- MÓDULO 0 -->
+<section id="mod0">
+  <h2>MÓDULO 0 – Pensamento Lógico (Nível Zero Absoluto)</h2>
+  <p>Este módulo foi criado para quem <b>nunca programou</b>. Aqui você aprende a <b>pensar como uma máquina</b>.</p>
+
+  <h3>O que é lógica?</h3>
+  <p>Lógica é seguir regras explícitas para chegar a uma conclusão. Um computador não entende "mais ou menos". Ele executa exatamente o que você escreveu — nada mais, nada menos.</p>
+
+  <h3>Exemplo prático: Rotina matinal</h3>
+  <p>Se você disser a um robô: "Escove os dentes", ele perguntará: "Com quê? Onde está a escova? Já comprou pasta?"</p>
+  <p>Por isso, a lógica exige <b>sequência completa</b>:</p>
+  <ol>
+    <li>Acordar (estado inicial)</li>
+    <li>Levantar da cama</li>
+    <li>Ir ao banheiro</li>
+    <li>Pegar escova e pasta</li>
+    <li>Aplicar pasta</li>
+    <li>Escovar por 2 minutos</li>
+  </ol>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 0</h3>
+    <p><b>Pergunta:</b> Por que "acordar" é o passo zero?<br>
+    <b>Resposta:</b> Porque sem estar ativo, nenhuma ação pode ocorrer. É o estado inicial do sistema.</p>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 Desafio CTF – Módulo 0</h3>
+    <p>Qual é o PRIMEIRO passo lógico em qualquer sequência de ações?</p>
+    <input type="text" id="flag0" placeholder="Digite a resposta (ex: acordar)">
+    <button onclick="checkFlag('flag0', 'acordar', 10, 'Em lógica, toda sequência começa com o estado inicial. Antes de agir, o sistema deve estar ativo — ou seja, ACORDAR é o passo zero.')">Enviar</button>
+    <p id="result_flag0"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 1 -->
+<section id="mod1">
+  <h2>MÓDULO 1 – Algoritmos e Pensamento Computacional</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine que você quer ensinar seu avô a fazer um bolo. Você não pode dizer apenas: "Faça um bolo". Ele perguntará: "Como? Com quê? Em que ordem?"<br>
+  <b>Programar é exatamente isso</b>: dar instruções tão claras que até uma máquina (que não pensa) consiga executar.</p>
+
+  <h3>📚 O que é um Algoritmo?</h3>
+  <p><b>Nível 1 (Iniciante):</b> Uma lista de passos para fazer algo.<br>
+  <b>Nível 2 (Estudante):</b> Sequência finita, lógica e não ambígua de instruções.<br>
+  <b>Nível 3 (Profissional):</b> Modelo mental que transforma problemas reais em processos executáveis.</p>
+
+  <h3>🥪 Exemplo: Fazer um Sanduíche</h3>
+  <p><b>Sequência correta:</b></p>
+  <ol>
+    <li>Verificar ingredientes</li>
+    <li>Ir ao supermercado se faltar algo</li>
+    <li>Pegar pão e mortadela</li>
+    <li>Montar o sanduíche</li>
+    <li>Cortar e servir</li>
+  </ol>
+
+  <h3>🧾 Pseudocódigo Comentado</h3>
+  <pre>
+INÍCIO
+  TEM_PAO ← VERDADEIRO
+  TEM_MORTADELA ← FALSO
+  
+  SE TEM_PAO = FALSO OU TEM_MORTADELA = FALSO ENTÃO
+    IR ao supermercado
+    COMPRAR pão e mortadela
+  FIMSE
+  
+  PEGAR duas fatias de pão
+  COLOCAR mortadela
+  CORTAR ao meio
+  MOSTRAR "Pronto!"
+FIM
+  </pre>
+
+  <h3>⚠️ Erro Comum</h3>
+  <p>Esquecer de verificar ingredientes → programa falha ao tentar usar itens inexistentes.</p>
+
+  <h3>✏️ Exercício Resolvido: Escovar os Dentes</h3>
+  <pre>
+INÍCIO
+  LEVANTAR
+  IR ao banheiro
+  PEGAR escova e pasta
+  APLICAR pasta
+  ESCOVAR por 2 min
+  ENXAGUAR
+  LAVAR escova
+FIM
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Escreva um algoritmo para tomar banho. Dica: lembre-se de verificar se há água quente!</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 1</h3>
+    <p><b>Pergunta:</b> O que é um algoritmo não ambíguo?<br>
+    <b>Resposta:</b> Cada passo tem um único significado claro (ex: "1 colher de sal", não "coloque sal").</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 1</h3>
+    <p>1. Qual NÃO é característica de algoritmo?</p>
+    <label><input type="radio" name="q1_mod1" value="0"> Ter fim definido</label><br>
+    <label><input type="radio" name="q1_mod1" value="1"> Depender de intuição</label><br>
+    <div id="dica_q1_mod1" class="dica" style="display:none;">💡 Algoritmos devem funcionar SEM intuição — como instruções para um robô!</div>
+    
+    <button onclick="corrigirQuizComDica('mod1', [0], ['q1_mod1'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod1"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 1</h3>
+    <p>Complete: INICIO ___ numero MOSTRAR numero FIM</p>
+    <input type="text" id="flag1" placeholder="Digite a resposta (ex: ler)">
+    <button onclick="checkFlag('flag1', 'ler', 10, 'Usamos LER para receber dados do usuário. É o primeiro passo antes de mostrar!')">Enviar</button>
+    <p id="result_flag1"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 2 -->
+<section id="mod2">
+  <h2>MÓDULO 2 – Variáveis e Tipos de Dados</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine que sua cozinha tem várias caixas rotuladas: "Açúcar", "Sal", "Arroz".<br>
+  <b>Variáveis são essas caixas na memória do computador</b>. O rótulo é o nome da variável, e o conteúdo é o valor guardado.</p>
+
+  <h3>📚 O que é uma Variável?</h3>
+  <p><b>Nível 1:</b> Uma caixa com nome que guarda algo.<br>
+  <b>Nível 2:</b> Espaço nomeado na memória para armazenar dados temporários.<br>
+  <b>Nível 3:</b> Abstração que permite manipular dados sem saber onde estão fisicamente.</p>
+
+  <h3>📦 Tipos de Dados Comuns</h3>
+  <ul>
+    <li><b>Inteiro (int):</b> números sem vírgula → idade = 25</li>
+    <li><b>Real (float):</b> números com vírgula → preço = 19.90</li>
+    <li><b>Texto (string):</b> letras/palavras → nome = "Maria"</li>
+    <li><b>Booleano (bool):</b> verdadeiro/falso → maior_idade = verdadeiro</li>
+  </ul>
+
+  <h3>🧂 Exemplo do Mundo Real: Receita de Bolo</h3>
+  <pre>
+INGREDIENTES:
+  açúcar = 200   // inteiro (gramas)
+  farinha = 300  // inteiro
+  ovos = 3       // inteiro
+  fermento = "1 colher" // texto!
+  assar = verdadeiro   // booleano
+  </pre>
+
+  <h3>⚠️ Erro Clássico</h3>
+  <pre>
+idade = "25"     // texto!
+nova_idade = idade + 1  // Resultado: "251" (não 26!)
+  </pre>
+  <p>Isso acontece porque "25" + 1 vira concatenação de texto, não soma matemática!</p>
+
+  <h3>✏️ Exercício Resolvido</h3>
+  <p>Classifique os dados:</p>
+  <pre>
+nome = "João"        → string
+peso = 75.5          → float
+quantidade = 10      → int
+ativo = falso        → bool
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Crie variáveis para armazenar: seu nome, altura, número de irmãos e se você gosta de café.</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 2</h3>
+    <p><b>Pergunta:</b> Por que "123" é diferente de 123?<br>
+    <b>Resposta:</b> "123" é texto (string), 123 é número (int). Operações matemáticas só funcionam com números!</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 2</h3>
+    <p>1. Qual tipo para armazenar "Olá"?</p>
+    <label><input type="radio" name="q1_mod2" value="0"> int</label><br>
+    <label><input type="radio" name="q1_mod2" value="1"> string</label><br>
+    <div id="dica_q1_mod2" class="dica" style="display:none;">💡 Textos sempre usam aspas e são do tipo string, mesmo que pareçam números ("123" ≠ 123).</div>
+
+    <p>2. Qual operador significa "diferente"?</p>
+    <label><input type="radio" name="q2_mod2" value="0"> !=</label><br>
+    <label><input type="radio" name="q2_mod2" value="1"> ==</label><br>
+    <div id="dica_q2_mod2" class="dica" style="display:none;">💡 != = diferente, == = igual. Confundir esses é um erro comum!</div>
+
+    <button onclick="corrigirQuizComDica('mod2', [1,0], ['q1_mod2','q2_mod2'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod2"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 2</h3>
+    <p>x = 5; y = "5"; Qual variável é numérica? (digite x ou y)</p>
+    <input type="text" id="flag2" placeholder="Digite a resposta (ex: x)">
+    <button onclick="checkFlag('flag2', 'x', 10, 'x = 5 é número (int). y = "5" é texto (string), mesmo parecendo número!')">Enviar</button>
+    <p id="result_flag2"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 3 -->
+<section id="mod3">
+  <h2>MÓDULO 3 – Estruturas Condicionais (IF / ELSE)</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine que você vai sair de casa. Antes de decidir o que vestir, você olha pela janela:<br>
+  <b>SE</b> estiver chovendo, <b>ENTÃO</b> leva guarda-chuva.<br>
+  <b>SENÃO</b>, leva óculos de sol.<br>
+  <b>Isso é uma estrutura condicional!</b></p>
+
+  <h3>📚 O que é uma Condição?</h3>
+  <p><b>Nível 1:</b> Escolher entre opções com base em uma regra.<br>
+  <b>Nível 2:</b> Executar blocos de código diferentes conforme uma expressão lógica.<br>
+  <b>Nível 3:</b> Controlar o fluxo de execução com base em estados do sistema.</p>
+
+  <h3>🌧️ Exemplo do Mundo Real: Decidir o que vestir</h3>
+  <pre>
+SE temperatura < 15 ENTÃO
+  VESTIR casaco
+SENÃO SE temperatura < 25 ENTÃO
+  VESTIR camiseta
+SENÃO
+  VESTIR regata
+FIMSE
+  </pre>
+
+  <h3>🧾 Pseudocódigo Comentado: Sistema de Notas</h3>
+  <pre>
+INÍCIO
+  LEIA nota
+  
+  SE nota >= 9 ENTÃO
+    MOSTRE "Excelente!"
+  SENÃO SE nota >= 7 ENTÃO
+    MOSTRE "Aprovado"
+  SENÃO SE nota >= 5 ENTÃO
+    MOSTRE "Recuperação"
+  SENÃO
+    MOSTRE "Reprovado"
+  FIMSE
+FIM
+  </pre>
+
+  <h3>⚠️ Erro Comum</h3>
+  <p>Esquecer o <b>SENÃO</b> final → alunos com nota 4 não recebem mensagem!<br>
+  Sempre cubra todos os casos possíveis.</p>
+
+  <h3>✏️ Exercício Resolvido</h3>
+  <p>Verificar se pode dirigir:</p>
+  <pre>
+SE idade >= 18 E tem_carteira = verdadeiro ENTÃO
+  MOSTRE "Pode dirigir"
+SENÃO
+  MOSTRE "Não pode dirigir"
+FIMSE
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Crie um algoritmo que verifique se uma pessoa pode votar (idade ≥ 16).</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 3</h3>
+    <p><b>Pergunta:</b> Quantos blocos são executados em um IF/ELIF/ELSE?<br>
+    <b>Resposta:</b> Apenas UM — o primeiro cuja condição for verdadeira.</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 3</h3>
+    <p>1. Quantos blocos podem ser executados?</p>
+    <label><input type="radio" name="q1_mod3" value="0"> Todos</label><br>
+    <label><input type="radio" name="q1_mod3" value="1"> Apenas um</label><br>
+    <div id="dica_q1_mod3" class="dica" style="display:none;">💡 As condições são mutuamente exclusivas: só o primeiro verdadeiro é executado!</div>
+
+    <p>2. O que é condição aninhada?</p>
+    <label><input type="radio" name="q2_mod3" value="0"> IF dentro de outro IF</label><br>
+    <label><input type="radio" name="q2_mod3" value="1"> Vários ELIF seguidos</label><br>
+    <div id="dica_q2_mod3" class="dica" style="display:none;">💡 Aninhamento = colocar uma estrutura DENTRO de outra, como IF dentro de ELSE.</div>
+
+    <button onclick="corrigirQuizComDica('mod3', [1,0], ['q1_mod3','q2_mod3'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod3"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 3</h3>
+    <p>idade = 18; if idade >= 18: print("Maior"). O que será impresso?</p>
+    <input type="text" id="flag3" placeholder="Digite a resposta (ex: Maior)">
+    <button onclick="checkFlag('flag3', 'Maior', 15, 'Como 18 >= 18 é VERDADEIRO, o bloco IF é executado, imprimindo "Maior".')">Enviar</button>
+    <p id="result_flag3"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 4 -->
+<section id="mod4">
+  <h2>MÓDULO 4 – Laços de Repetição (FOR, WHILE)</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine que você precisa encher 10 copos d'água. Você não vai escrever "encher copo 1", "encher copo 2"... até 10.<br>
+  <b>Você repete a mesma ação 10 vezes</b>. Isso é um laço de repetição!</p>
+
+  <h3>📚 O que é um Laço?</h3>
+  <p><b>Nível 1:</b> Repetir algo várias vezes.<br>
+  <b>Nível 2:</b> Estrutura que executa um bloco de código enquanto uma condição for verdadeira.<br>
+  <b>Nível 3:</b> Mecanismo de automação que evita redundância e aumenta eficiência.</p>
+
+  <h3>💧 Exemplo do Mundo Real: Encher Copos</h3>
+  <pre>
+PARA copo DE 1 ATÉ 10 FAÇA
+  PEGAR copo vazio
+  ENCHER com água
+  COLOCAR na mesa
+FIMPARA
+  </pre>
+
+  <h3>🧾 Tipos de Laços</h3>
+  <ul>
+    <li><b>FOR:</b> Quando você sabe quantas vezes repetir (ex: contar de 1 a 10).</li>
+    <li><b>WHILE:</b> Enquanto uma condição for verdadeira (ex: pedir senha até acertar).</li>
+  </ul>
+
+  <h3>⚠️ Erro Comum: Loop Infinito</h3>
+  <pre>
+contador = 1
+ENQUANTO contador <= 5 FAÇA
+  MOSTRE contador
+  // ESQUECEU: contador = contador + 1
+FIMENQUANTO
+  </pre>
+  <p>Sem atualizar a variável, a condição nunca muda → loop infinito!</p>
+
+  <h3>✏️ Exercício Resolvido</h3>
+  <p>Contar de 1 a 5:</p>
+  <pre>
+PARA i DE 1 ATÉ 5 FAÇA
+  MOSTRE i
+FIMPARA
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Crie um algoritmo que peça uma senha até o usuário digitar "1234".</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 4</h3>
+    <p><b>Pergunta:</b> Qual laço usar quando não sabe quantas repetições?<br>
+    <b>Resposta:</b> WHILE — ele repete enquanto a condição for verdadeira.</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 4</h3>
+    <p>1. Qual laço garante pelo menos uma execução?</p>
+    <label><input type="radio" name="q1_mod4" value="0"> WHILE</label><br>
+    <label><input type="radio" name="q1_mod4" value="1"> DO-WHILE</label><br>
+    <div id="dica_q1_mod4" class="dica" style="display:none;">💡 DO-WHILE executa primeiro, depois verifica. Útil para menus!</div>
+
+    <p>2. O que faz o BREAK?</p>
+    <label><input type="radio" name="q2_mod4" value="0"> Interrompe o laço</label><br>
+    <label><input type="radio" name="q2_mod4" value="1"> Pula iteração</label><br>
+    <div id="dica_q2_mod4" class="dica" style="display:none;">💡 BREAK = sair do laço. CONTINUE = pular para próxima repetição.</div>
+
+    <button onclick="corrigirQuizComDica('mod4', [1,0], ['q1_mod4','q2_mod4'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod4"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 4</h3>
+    <p>for i in range(3): print(i). Último valor impresso?</p>
+    <input type="text" id="flag4" placeholder="Digite a resposta (ex: 2)">
+    <button onclick="checkFlag('flag4', '2', 15, 'range(3) gera 0, 1, 2. O último valor é 2.')">Enviar</button>
+    <p id="result_flag4"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 5 -->
+<section id="mod5">
+  <h2>MÓDULO 5 – Listas e Vetores</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine que você tem uma caixa de sapatos com divisórias numeradas.<br>
+  Na divisão 0: meias<br>
+  Na divisão 1: gravatas<br>
+  Na divisão 2: cintos<br>
+  <b>Listas são essas caixas organizadas na memória do computador!</b></p>
+
+  <h3>📚 O que é uma Lista?</h3>
+  <p><b>Nível 1:</b> Caixa que guarda vários itens.<br>
+  <b>Nível 2:</b> Estrutura que armazena múltiplos valores do mesmo tipo.<br>
+  <b>Nível 3:</b> Abstração para coleções ordenadas com acesso por índice.</p>
+
+  <h3>👕 Exemplo do Mundo Real: Guarda-Roupa</h3>
+  <pre>
+roupas = ["camisa", "calça", "meia", "casaco"]
+// índice:    0         1        2        3
+  </pre>
+
+  <h3>🧾 Operações Básicas</h3>
+  <ul>
+    <li><b>Acessar:</b> roupas[0] → "camisa"</li>
+    <li><b>Modificar:</b> roupas[2] = "gravata"</li>
+    <li><b>Percorrer:</b> PARA cada item EM roupas...</li>
+  </ul>
+
+  <h3>⚠️ Erro Comum: Índice Inexistente</h3>
+  <pre>
+roupas = ["camisa", "calça"]
+MOSTRE roupas[5]  // ERRO! Só existem índices 0 e 1.
+  </pre>
+
+  <h3>✏️ Exercício Resolvido</h3>
+  <p>Calcular média de notas:</p>
+  <pre>
+notas = [7, 8, 6, 9]
+soma = 0
+PARA nota EM notas FAÇA
+  soma = soma + nota
+FIMPARA
+media = soma / 4
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Crie uma lista com seus 3 filmes favoritos e mostre cada um.</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 5</h3>
+    <p><b>Pergunta:</b> Qual o índice do primeiro elemento?<br>
+    <b>Resposta:</b> 0 — em programação, contamos a partir do zero!</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 5</h3>
+    <p>1. lista = ["a","b","c"]; lista[1] retorna?</p>
+    <label><input type="radio" name="q1_mod5" value="0"> "a"</label><br>
+    <label><input type="radio" name="q1_mod5" value="1"> "b"</label><br>
+    <div id="dica_q1_mod5" class="dica" style="display:none;">💡 Índices começam em 0: lista[0]="a", lista[1]="b".</div>
+
+    <p>2. Quantos elementos em [10,20,30]?</p>
+    <label><input type="radio" name="q2_mod5" value="0"> 3</label><br>
+    <label><input type="radio" name="q2_mod5" value="1"> 2</label><br>
+    <div id="dica_q2_mod5" class="dica" style="display:none;">💡 A lista tem três elementos: 10 (índice 0), 20 (1), 30 (2).</div>
+
+    <button onclick="corrigirQuizComDica('mod5', [1,0], ['q1_mod5','q2_mod5'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod5"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 5</h3>
+    <p>lista = ["a","b","c"]; print(lista[1]). Saída?</p>
+    <input type="text" id="flag5" placeholder="Digite a resposta (ex: b)">
+    <button onclick="checkFlag('flag5', 'b', 15, 'Índices começam em 0: lista[0]="a", lista[1]="b".')">Enviar</button>
+    <p id="result_flag5"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 6 -->
+<section id="mod6">
+  <h2>MÓDULO 6 – Matrizes (Listas de Listas)</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine uma planilha do Excel com linhas e colunas.<br>
+  Linha 0: nomes dos alunos<br>
+  Linha 1: notas de matemática<br>
+  <b>Matrizes são essas tabelas na memória do computador!</b></p>
+
+  <h3>📚 O que é uma Matriz?</h3>
+  <p><b>Nível 1:</b> Tabela com linhas e colunas.<br>
+  <b>Nível 2:</b> Lista de listas.<br>
+  <b>Nível 3:</b> Estrutura bidimensional para dados relacionais.</p>
+
+  <h3>📊 Exemplo do Mundo Real: Planilha de Notas</h3>
+  <pre>
+notas = [
+  ["Ana", "João", "Maria"],   // linha 0: nomes
+  [8,      7,      9]        // linha 1: notas
+]
+// Acessar: notas[1][0] → 8 (nota de Ana)
+  </pre>
+
+  <h3>🧾 Percorrer Matriz</h3>
+  <pre>
+PARA i DE 0 ATÉ 1 FAÇA        // linhas
+  PARA j DE 0 ATÉ 2 FAÇA      // colunas
+    MOSTRE notas[i][j]
+  FIMPARA
+FIMPARA
+  </pre>
+
+  <h3>⚠️ Erro Comum: Confundir Índices</h3>
+  <p>Lembre-se: <b>primeiro linha, depois coluna</b> → matriz[linha][coluna]</p>
+
+  <h3>✏️ Exercício Resolvido</h3>
+  <p>Somar todos os elementos:</p>
+  <pre>
+matriz = [[1,2],[3,4]]
+soma = 0
+PARA linha EM matriz FAÇA
+  PARA elemento EM linha FAÇA
+    soma = soma + elemento
+  FIMPARA
+FIMPARA
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Crie uma matriz 2x2 com seus dados: nome e idade.</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 6</h3>
+    <p><b>Pergunta:</b> Quantos índices para acessar elemento?<br>
+    <b>Resposta:</b> Dois — linha e coluna: matriz[linha][coluna].</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 6</h3>
+    <p>1. Quantos índices para acessar elemento?</p>
+    <label><input type="radio" name="q1_mod6" value="0"> 1</label><br>
+    <label><input type="radio" name="q1_mod6" value="1"> 2</label><br>
+    <div id="dica_q1_mod6" class="dica" style="display:none;">💡 Matrizes são bidimensionais: precisa de linha E coluna!</div>
+
+    <p>2. Onde matrizes são usadas?</p>
+    <label><input type="radio" name="q2_mod6" value="0"> Cálculos simples</label><br>
+    <label><input type="radio" name="q2_mod6" value="1"> Jogos, planilhas, imagens</label><br>
+    <div id="dica_q2_mod6" class="dica" style="display:none;">💡 Matrizes modelam qualquer dado em grade: pixels, tabuleiros, tabelas.</div>
+
+    <button onclick="corrigirQuizComDica('mod6', [1,1], ['q1_mod6','q2_mod6'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod6"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 6</h3>
+    <p>matriz = [[1,2],[3,4]]; matriz[1][0] = ?</p>
+    <input type="text" id="flag6" placeholder="Digite a resposta (ex: 3)">
+    <button onclick="checkFlag('flag6', '3', 20, 'matriz[1] = [3,4]; matriz[1][0] = 3.')">Enviar</button>
+    <p id="result_flag6"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 7 -->
+<section id="mod7">
+  <h2>MÓDULO 7 – Funções (Abstração e Reutilização)</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine que você tem uma cafeteira. Você não precisa saber como ela funciona internamente.<br>
+  Basta apertar o botão "fazer café".<br>
+  <b>Funções são esses botões mágicos no código!</b></p>
+
+  <h3>📚 O que é uma Função?</h3>
+  <p><b>Nível 1:</b> Bloco de código que faz algo.<br>
+  <b>Nível 2:</b> Subprograma reutilizável com entrada e saída.<br>
+  <b>Nível 3:</b> Unidade de abstração que encapsula lógica e promove modularidade.</p>
+
+  <h3>☕ Exemplo do Mundo Real: Cafeteira</h3>
+  <pre>
+FUNÇÃO fazer_cafe(tipo)
+  SE tipo = "expresso" ENTÃO
+    USAR 1 cápsula
+  SENÃO
+    USAR 2 cápsulas
+  FIMSE
+  LIGAR máquina
+  RETORNAR "Café pronto!"
+FIMFUNÇÃO
+  </pre>
+
+  <h3>🧾 Benefícios das Funções</h3>
+  <ul>
+    <li><b>Reutilização:</b> Use a mesma função em vários lugares.</li>
+    <li><b>Organização:</b> Código fica mais limpo e legível.</li>
+    <li><b>Teste fácil:</b> Teste partes isoladamente.</li>
+  </ul>
+
+  <h3>⚠️ Erro Comum: Esquecer o RETORNO</h3>
+  <pre>
+FUNÇÃO soma(a, b)
+  resultado = a + b
+  // ESQUECEU: RETORNAR resultado
+FIMFUNÇÃO
+  </pre>
+  <p>Sem RETORNAR, a função não entrega o resultado!</p>
+
+  <h3>✏️ Exercício Resolvido</h3>
+  <p>Função para calcular média:</p>
+  <pre>
+FUNÇÃO media(notas)
+  soma = 0
+  PARA nota EM notas FAÇA
+    soma = soma + nota
+  FIMPARA
+  RETORNAR soma / tamanho(notas)
+FIMFUNÇÃO
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Crie uma função que receba dois números e retorne o maior.</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 7</h3>
+    <p><b>Pergunta:</b> O que é DRY?<br>
+    <b>Resposta:</b> Don't Repeat Yourself — princípio de não repetir código.</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 7</h3>
+    <p>1. Qual vantagem principal de funções?</p>
+    <label><input type="radio" name="q1_mod7" value="0"> Deixar código longo</label><br>
+    <label><input type="radio" name="q1_mod7" value="1"> Reutilizar lógica</label><br>
+    <div id="dica_q1_mod7" class="dica" style="display:none;">💡 Funções evitam repetição (DRY) e facilitam manutenção.</div>
+
+    <p>2. O que é parâmetro?</p>
+    <label><input type="radio" name="q2_mod7" value="0"> Entrada da função</label><br>
+    <label><input type="radio" name="q2_mod7" value="1"> Variável global</label><br>
+    <div id="dica_q2_mod7" class="dica" style="display:none;">💡 Parâmetros são os dados que a função recebe para trabalhar.</div>
+
+    <button onclick="corrigirQuizComDica('mod7', [1,0], ['q1_mod7','q2_mod7'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod7"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 7</h3>
+    <p>def soma(2,3): return 2+3; print(soma(2,3)). Resultado?</p>
+    <input type="text" id="flag7" placeholder="Digite a resposta (ex: 5)">
+    <button onclick="checkFlag('flag7', '5', 20, '2 + 3 = 5. A função retorna a soma dos parâmetros.')">Enviar</button>
+    <p id="result_flag7"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 8 -->
+<section id="mod8">
+  <h2>MÓDULO 8 – Escopo de Variáveis e Organização</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine que você está cozinhando. Os ingredientes na bancada (local) são diferentes dos da despensa (global).<br>
+  <b>Variáveis locais só existem dentro da função, como ingredientes na bancada!</b></p>
+
+  <h3>📚 O que é Escopo?</h3>
+  <p><b>Nível 1:</b> Onde uma variável existe.<br>
+  <b>Nível 2:</b> Regra que define a visibilidade de variáveis.<br>
+  <b>Nível 3:</b> Mecanismo de encapsulamento que evita conflitos de nomes.</p>
+
+  <h3>🍳 Exemplo do Mundo Real: Cozinha</h3>
+  <pre>
+// Variável GLOBAL (despensa)
+sal = "disponível"
+
+FUNÇÃO cozinhar()
+  // Variável LOCAL (bancada)
+  sal = "usado na receita"
+  MOSTRE sal  // mostra "usado na receita"
+FIMFUNÇÃO
+
+cozinhar()
+MOSTRE sal    // mostra "disponível"
+  </pre>
+
+  <h3>🧾 Boas Práticas de Organização</h3>
+  <ul>
+    <li><b>Nomes claros:</b> calcular_media() em vez de cm()</li>
+    <li><b>Funções curtas:</b> Máximo 20 linhas</li>
+    <li><b>Comentários úteis:</b> Explique "por que", não "o que"</li>
+  </ul>
+
+  <h3>⚠️ Erro Comum: Usar Variável Antes de Declarar</h3>
+  <pre>
+MOSTRE mensagem  // ERRO! Variável não existe ainda
+mensagem = "Olá"
+  </pre>
+
+  <h3>✏️ Exercício Resolvido</h3>
+  <p>Função com variável local:</p>
+  <pre>
+FUNÇÃO saudar(nome)
+  saudacao = "Olá, " + nome
+  RETORNAR saudacao
+FIMFUNÇÃO
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Crie uma função que use uma variável local e mostre que ela não existe fora da função.</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 8</h3>
+    <p><b>Pergunta:</b> Onde existe variável local?<br>
+    <b>Resposta:</b> Apenas dentro da função onde foi declarada.</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 8</h3>
+    <p>1. Onde variável local existe?</p>
+    <label><input type="radio" name="q1_mod8" value="0"> Em todo programa</label><br>
+    <label><input type="radio" name="q1_mod8" value="1"> Só dentro da função</label><br>
+    <div id="dica_q1_mod8" class="dica" style="display:none;">💡 Locais "morrem" ao final da função — evitam bugs!</div>
+
+    <p>2. Por que evitar globais?</p>
+    <label><input type="radio" name="q2_mod8" value="0"> Consomem memória</label><br>
+    <label><input type="radio" name="q2_mod8" value="1"> Dificultam testes e causam bugs</label><br>
+    <div id="dica_q2_mod8" class="dica" style="display:none;">💡 Globais criam dependências ocultas. Prefira funções puras!</div>
+
+    <button onclick="corrigirQuizComDica('mod8', [1,1], ['q1_mod8','q2_mod8'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod8"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 8</h3>
+    <p>nome = input("Nome: "); print(nome). O que faz input()?</p>
+    <input type="text" id="flag8" placeholder="Digite a resposta (ex: recebe_dados_usuario)">
+    <button onclick="checkFlag('flag8', 'recebe_dados_usuario', 20, 'input() lê dados digitados pelo usuário e os armazena como texto.')">Enviar</button>
+    <p id="result_flag8"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 9 -->
+<section id="mod9">
+  <h2>MÓDULO 9 – Depuração e Tratamento de Erros</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Imagine que seu carro faz um barulho estranho. Você não troca o motor inteiro — você investiga peça por peça.<br>
+  <b>Depurar é investigar seu código peça por peça até encontrar o erro!</b></p>
+
+  <h3>📚 Tipos de Erros</h3>
+  <p><b>Nível 1:</b> Erro de digitação, lógica errada, etc.<br>
+  <b>Nível 2:</b> Sintaxe, tempo de execução, lógica.<br>
+  <b>Nível 3:</b> Falhas de contrato, exceções não tratadas, race conditions.</p>
+
+  <h3>🔧 Estratégias de Depuração</h3>
+  <ul>
+    <li><b>Print debugging:</b> Mostre valores intermediários</li>
+    <li><b>Teste com dados simples:</b> Use entradas pequenas</li>
+    <li><b>Rubber duck:</b> Explique o código em voz alta para um pato de borracha!</li>
+  </ul>
+
+  <h3>🧾 Exemplo de Erro de Lógica</h3>
+  <pre>
+// Quer somar números, mas...
+soma = ""
+PARA i DE 1 ATÉ 3 FAÇA
+  soma = soma + i  // Resultado: "123" (texto!)
+FIMPARA
+  </pre>
+  <p>O erro: começar com texto vazio "" em vez de número 0.</p>
+
+  <h3>⚠️ Erro Comum: Não Testar Casos Extremos</h3>
+  <p>Seu código funciona para idade=25, mas e para idade=-5 ou idade=200?</p>
+
+  <h3>✏️ Exercício Resolvido</h3>
+  <p>Encontrar erro em cálculo de média:</p>
+  <pre>
+// ERRADO:
+media = nota1 + nota2 / 2  // divisão feita primeiro!
+
+// CERTO:
+media = (nota1 + nota2) / 2
+  </pre>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Encontre o erro: "Quero verificar se idade é maior que 18: if idade > 18 then..."</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 9</h3>
+    <p><b>Pergunta:</b> Qual erro ao somar "5" + 10?<br>
+    <b>Resposta:</b> TypeError — tipos incompatíveis (texto + número).</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 9</h3>
+    <p>1. Qual erro ao somar "5" + 10?</p>
+    <label><input type="radio" name="q1_mod9" value="0"> SyntaxError</label><br>
+    <label><input type="radio" name="q1_mod9" value="1"> TypeError</label><br>
+    <div id="dica_q1_mod9" class="dica" style="display:none;">💡 TypeError = operação entre tipos incompatíveis (texto + número).</div>
+
+    <p>2. O que é depuração?</p>
+    <label><input type="radio" name="q2_mod9" value="0"> Escrever código rápido</label><br>
+    <label><input type="radio" name="q2_mod9" value="1"> Encontrar e corrigir erros</label><br>
+    <div id="dica_q2_mod9" class="dica" style="display:none;">💡 Debugging = remover "bugs" (insetos) do código — daí o nome!</div>
+
+    <button onclick="corrigirQuizComDica('mod9', [1,1], ['q1_mod9','q2_mod9'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod9"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🧩 CTF – Módulo 9</h3>
+    <p>Qual erro ao somar "5" + 10 em Python?</p>
+    <input type="text" id="flag9" placeholder="Digite a resposta (ex: type_error)">
+    <button onclick="checkFlag('flag9', 'type_error', 25, 'Você não pode somar texto ("5") com número (10). Isso gera um TypeError.')">Enviar</button>
+    <p id="result_flag9"></p>
+  </div>
+</section>
+
+<!-- MÓDULO 10 -->
+<section id="mod10">
+  <h2>MÓDULO 10 – Projeto Final: Sistema de Cadastro</h2>
+  
+  <h3>🌱 Introdução Amigável</h3>
+  <p>Agora você vai juntar TUDO o que aprendeu para criar um sistema realista!<br>
+  É como montar um quebra-cabeça: cada peça (módulo) se encaixa perfeitamente.</p>
+
+  <h3>🎯 Requisitos do Projeto</h3>
+  <ul>
+    <li>Pedir nome, idade e senha</li>
+    <li>Validar: idade ≥ 0, senha com ≥ 6 caracteres</li>
+    <li>Mostrar mensagem personalizada</li>
+    <li>Usar funções para cada parte</li>
+  </ul>
+
+  <h3>🧱 Estrutura Sugerida</h3>
+  <pre>
+FUNÇÃO obter_dados()
+  nome = LER "Nome: "
+  idade = LER "Idade: "
+  senha = LER "Senha: "
+  RETORNAR [nome, idade, senha]
+FIMFUNÇÃO
+
+FUNÇÃO validar_dados(idade, senha)
+  SE idade < 0 ENTÃO
+    RETORNAR falso
+  FIMSE
+  SE tamanho(senha) < 6 ENTÃO
+    RETORNAR falso
+  FIMSE
+  RETORNAR verdadeiro
+FIMFUNÇÃO
+
+FUNÇÃO principal()
+  dados = obter_dados()
+  SE validar_dados(dados[1], dados[2]) ENTÃO
+    MOSTRE "Bem-vindo, " + dados[0] + "!"
+  SENÃO
+    MOSTRE "Dados inválidos!"
+  FIMSE
+FIMFUNÇÃO
+  </pre>
+
+  <h3>💡 Dica Profissional</h3>
+  <p>Divida o problema em partes menores (decomposição). Teste cada função separadamente!</p>
+
+  <h3>📝 Exercício Proposto</h3>
+  <p>Implemente o sistema acima em pseudocódigo. Depois, tente em Python!</p>
+
+  <div class="flashcard">
+    <h3>🧠 Flashcard – Módulo 10</h3>
+    <p><b>Pergunta:</b> Por que dividir em funções?<br>
+    <b>Resposta:</b> Para organizar, testar partes isoladamente e reutilizar código.</p>
+  </div>
+
+  <div class="quiz">
+    <h3>📝 Quiz – Módulo 10</h3>
+    <p>1. Por que dividir projeto em funções?</p>
+    <label><input type="radio" name="q1_mod10" value="0"> Aumentar linhas</label><br>
+    <label><input type="radio" name="q1_mod10" value="1"> Organizar e testar</label><br>
+    <div id="dica_q1_mod10" class="dica" style="display:none;">💡 Funções transformam código caótico em módulos compreensíveis.</div>
+
+    <p>2. Qual objetivo do projeto final?</p>
+    <label><input type="radio" name="q2_mod10" value="0"> Escrever muito código</label><br>
+    <label><input type="radio" name="q2_mod10" value="1"> Aplicar todos os conceitos</label><br>
+    <div id="dica_q2_mod10" class="dica" style="display:none;">💡 O projeto final integra lógica, decisões, repetições, funções e validação.</div>
+
+    <button onclick="corrigirQuizComDica('mod10', [1,1], ['q1_mod10','q2_mod10'])">Corrigir</button>
+    <div class="resultado" id="resultado_mod10"></div>
+  </div>
+
+  <div class="ctf">
+    <h3>🎯 Missão Final – CTF</h3>
+    <p>Digite a resposta final ao concluir seu projeto.</p>
+    <input type="text" id="flag10" placeholder="Digite a resposta (ex: logica_dominada)">
+    <button onclick="checkFlag('flag10', 'logica_dominada', 50, 'Parabéns! Você dominou a lógica de programação do zero ao profissional.')">Enviar</button>
+    <p id="result_flag10"></p>
+  </div>
+
+  <div class="resultado success" id="certificado" style="display:none; text-align:center; margin-top:30px;">
+    <h3>🎓 PARABÉNS, MÁRCIA LOPES!</h3>
+    <p>Você concluiu o Curso Definitivo de Lógica de Programação.</p>
+    <p><b>Certificado emitido com sucesso!</b></p>
+  </div>
+</section>
+
+<footer>
+  <p>Curso Definitivo de Lógica de Programação – Base para Python, Java, JavaScript e mais</p>
+  <p>© 2026 | Certificado emitido para: Márcia Lopes</p>
+  
+  <div class="contact">
+    <p>🌱 Siga-nos no Instagram: 
+      <a href="https://www.instagram.com/jplantasp21?igsh=enhqcW5kOTIxdHZ2" target="_blank">@jplantasp21</a>
+    </p>
+    <p>💳 Pagamentos via PIX:<br>
+      <b>Chave:</b> 33984241909<br>
+      <b>Titular:</b> Edipo Henrique Lopes<br>
+      <b>Banco:</b> Caixa Econômica Federal
+    </p>
+  </div>
+</footer>
+
+<script>
+  let pontos = 0;
+
+  function checkFlag(inputId, correctFlag, score, explicacao = "") {
+    // Pega o valor digitado pelo usuário
+    let userFlag = document.getElementById(inputId).value;
+    
+    // NORMALIZAÇÃO: remove espaços e converte para maiúsculas
+    userFlag = userFlag.trim().toUpperCase();
+    const normalizedCorrect = correctFlag.trim().toUpperCase();
+
+    const result = document.getElementById('result_' + inputId);
+
+    if (userFlag === normalizedCorrect) {
+      pontos += score;
+      result.innerHTML = `✅ Correto! +${score} pontos. Total: ${pontos}`;
+      result.className = "resultado success";
+      
+      // Certificado final
+      if (inputId === 'flag10' && userFlag === normalizedCorrect) {
+        document.getElementById('certificado').style.display = 'block';
+      }
+    } else {
+      let feedback = `❌ Resposta incorreta.<br><b>✅ Resposta correta:</b> <code>${correctFlag}</code>`;
+      if (explicacao) {
+        feedback += `<br>💡 ${explicacao}`;
+      }
+      result.innerHTML = feedback;
+      result.className = "resultado error";
+    }
+  }
+
+  function corrigirQuizComDica(modulo, respostasCorretas, idsPerguntas) {
+    let acertos = 0;
+    const inputs = document.querySelectorAll(`input[name^="q"][name$="_${modulo}"]`);
+    
+    inputs.forEach((input, index) => {
+      const dicaDiv = document.getElementById(`dica_${idsPerguntas[index]}`);
+      if (dicaDiv) dicaDiv.style.display = 'none';
+
+      if (input.checked) {
+        if (parseInt(input.value) === respostasCorretas[index]) {
+          acertos++;
+        } else {
+          if (dicaDiv) dicaDiv.style.display = 'block';
+        }
+      } else {
+        if (dicaDiv) dicaDiv.style.display = 'block';
+      }
+    });
+
+    const resultadoDiv = document.getElementById(`resultado_${modulo}`);
+    resultadoDiv.innerHTML = `Você acertou ${acertos} de ${respostasCorretas.length} questões.`;
+    resultadoDiv.className = "resultado " + (acertos === respostasCorretas.length ? "success" : "error");
+  }
+</script>
+
+</body>
+  </html>
